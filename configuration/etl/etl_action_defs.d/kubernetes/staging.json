@@ -1,0 +1,30 @@
+{
+    "#": "Load Kubernetes pod usage records from daily JSON log files into the staging table.",
+    "#": "The resource_id is set from the ${RESOURCE_ID} variable which the ETL overseer",
+    "#": "populates from the -r <resource_code> argument.",
+    "table_definition": {
+        "$ref": "${table_definition_dir}/kubernetes/staging.json#/table_definition"
+    },
+    "destination_record_map": {
+        "staging": {
+            "resource_id": "${RESOURCE_ID}",
+            "pod_uid": "PodUID",
+            "pod_name": "PodName",
+            "num_containers": "NumberOfContainers",
+            "user_url": "User",
+            "user_org": "UserOrganization",
+            "account": "Account",
+            "record_start_ts": "RecordStartTime",
+            "record_end_ts": "RecordEndTime",
+            "wall_hours": "WallHours",
+            "cpu": "CPU",
+            "cpu_type": "CPUType",
+            "gpu": "GPU",
+            "gpu_type": "GPUType",
+            "fpga": "FPGA",
+            "fpga_type": "FPGAType",
+            "mem": "Mem",
+            "storage": "Storage"
+        }
+    }
+}

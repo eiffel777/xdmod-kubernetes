@@ -1,0 +1,116 @@
+{
+    "table_definition": [
+        {
+            "$ref": "${table_definition_dir}/kubernetes/podfact.json#/table_definition"
+        }
+    ],
+    "source_query": {
+        "records": {
+            "record_start_ts": "s.record_start_ts",
+            "record_end_ts": "s.record_end_ts",
+            "day_id": "YEAR(s.record_start_ts) * 100000 + DAYOFYEAR(s.record_start_ts)",
+            "resource_id": "r.id",
+            "resource_organization_id": "r.organization_id",
+            "pod_id": "p.id",
+            "k8s_user_id": "sa.id",
+            "account_id": "a.id",
+            "organization_id": "COALESCE(o.id, -1)",
+            "person_id": "sa.person_id",
+            "cpu_type_id": "ct.id",
+            "gpu_type_id": "gt.id",
+            "fpga_type_id": "ft.id",
+            "num_containers": "s.num_containers",
+            "cpu": "s.cpu",
+            "gpu": "s.gpu",
+            "fpga": "s.fpga",
+            "mem": "s.mem",
+            "storage": "s.storage",
+            "cpu_time": "s.cpu * s.wall_hours * 3600",
+            "gpu_time": "s.gpu * s.wall_hours * 3600",
+            "wall_time": "s.wall_hours * 3600"
+        },
+        "joins": [
+            {
+                "name": "staging",
+                "schema": "${SOURCE_SCHEMA}",
+                "alias": "s"
+            },
+            {
+                "name": "resourcefact",
+                "schema": "${UTILITY_SCHEMA}",
+                "alias": "r",
+                "on": "r.id = s.resource_id"
+            },
+            {
+                "name": "pod",
+                "schema": "${SOURCE_SCHEMA}",
+                "alias": "p",
+                "on": "p.pod_uid = s.pod_uid"
+            },
+            {
+                "name": "account",
+                "schema": "${SOURCE_SCHEMA}",
+                "alias": "a",
+                "on": "a.name = s.account"
+            },
+            {
+                "name": "cpu_type",
+                "schema": "${SOURCE_SCHEMA}",
+                "alias": "ct",
+                "on": "ct.name = s.cpu_type"
+            },
+            {
+                "name": "gpu_type",
+                "schema": "${SOURCE_SCHEMA}",
+                "alias": "gt",
+                "on": "gt.name = s.gpu_type"
+            },
+            {
+                "name": "fpga_type",
+                "schema": "${SOURCE_SCHEMA}",
+                "alias": "ft",
+                "on": "ft.name = s.fpga_type"
+            },
+            {
+                "name": "organization",
+                "schema": "${UTILITY_SCHEMA}",
+                "alias": "o",
+                "type": "LEFT",
+                "on": "o.name = s.user_org"
+            },
+            {
+                "name": "systemaccount",
+                "schema": "${UTILITY_SCHEMA}",
+                "alias": "sa",
+                "type": "LEFT",
+                "on": "sa.username = s.user_url AND sa.resource_id = s.resource_id"
+            }
+        ]
+    },
+    "destination_record_map": {
+        "podfact": {
+            "record_start_ts": "record_start_ts",
+            "record_end_ts": "record_end_ts",
+            "day_id": "day_id",
+            "resource_id": "resource_id",
+            "resource_organization_id": "resource_organization_id",
+            "pod_id": "pod_id",
+            "k8s_user_id": "k8s_user_id",
+            "account_id": "account_id",
+            "organization_id": "organization_id",
+            "person_id": "person_id",
+            "cpu_type_id": "cpu_type_id",
+            "gpu_type_id": "gpu_type_id",
+            "fpga_type_id": "fpga_type_id",
+            "num_containers": "num_containers",
+            "cpu": "cpu",
+            "gpu": "gpu",
+            "fpga": "fpga",
+            "mem": "mem",
+            "storage": "storage",
+            "cpu_time": "cpu_time",
+            "gpu_time": "gpu_time",
+            "wall_time": "wall_time"
+        }
+    }
+}

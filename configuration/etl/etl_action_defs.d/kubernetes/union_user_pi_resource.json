@@ -1,0 +1,29 @@
+{
+    "#": "Populate mod_shredder.staging_union_user_pi_resource with (user_url,",
+    "#": "resource_code) pairs from the Kubernetes staging table.",
+    "table_definition": {
+        "$ref": "${table_definition_dir}/common/staging/union-user-pi-resource.json#/table_definition"
+    },
+    "source_query": {
+        "records": {
+            "union_user_pi_name": "DISTINCT s.user_url",
+            "resource_name": "r.code"
+        },
+        "joins": [
+            {
+                "name": "staging",
+                "schema": "${SOURCE_SCHEMA}",
+                "alias": "s"
+            },
+            {
+                "name": "resourcefact",
+                "schema": "${UTILITY_SCHEMA}",
+                "alias": "r",
+                "on": "r.id = s.resource_id"
+            }
+        ],
+        "where": [
+            "s.user_url IS NOT NULL"
+        ]
+    }
+}

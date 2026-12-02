@@ -1,0 +1,61 @@
+{
+    "table_definition": [
+        {
+            "$ref": "${table_definition_dir}/kubernetes/pod.json#/table_definition"
+        },
+        {
+            "$ref": "${table_definition_dir}/kubernetes/k8s_user.json#/table_definition"
+        },
+        {
+            "$ref": "${table_definition_dir}/kubernetes/account.json#/table_definition"
+        },
+        {
+            "$ref": "${table_definition_dir}/kubernetes/cpu_type.json#/table_definition"
+        },
+        {
+            "$ref": "${table_definition_dir}/kubernetes/gpu_type.json#/table_definition"
+        },
+        {
+            "$ref": "${table_definition_dir}/kubernetes/fpga_type.json#/table_definition"
+        }
+    ],
+    "source_query": {
+        "records": {
+            "pod_uid": "s.pod_uid",
+            "pod_name": "s.pod_name",
+            "username": "s.user_url",
+            "account": "s.account",
+            "cpu_type": "s.cpu_type",
+            "gpu_type": "s.gpu_type",
+            "fpga_type": "s.fpga_type"
+        },
+        "joins": [
+            {
+                "name": "staging",
+                "schema": "${SOURCE_SCHEMA}",
+                "alias": "s"
+            }
+        ]
+    },
+    "destination_record_map": {
+        "pod": {
+            "pod_uid": "pod_uid",
+            "pod_name": "pod_name"
+        },
+        "k8s_user": {
+            "username": "username"
+        },
+        "account": {
+            "name": "account"
+        },
+        "cpu_type": {
+            "name": "cpu_type"
+        },
+        "gpu_type": {
+            "name": "gpu_type"
+        },
+        "fpga_type": {
+            "name": "fpga_type"
+        }
+    }
+}

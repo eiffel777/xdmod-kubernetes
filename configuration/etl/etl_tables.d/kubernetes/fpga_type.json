@@ -1,0 +1,33 @@
+{
+    "table_definition": {
+        "name": "fpga_type",
+        "engine": "InnoDB",
+        "charset": "utf8mb4",
+        "collation": "utf8mb4_general_ci",
+        "columns": [
+            {
+                "name": "id",
+                "type": "int(11)",
+                "nullable": false,
+                "extra": "auto_increment"
+            },
+            {
+                "name": "name",
+                "type": "varchar(64)",
+                "nullable": false,
+                "default": ""
+            }
+        ],
+        "indexes": [
+            {
+                "name": "PRIMARY",
+                "columns": ["id"]
+            },
+            {
+                "name": "UNIQ",
+                "columns": ["name"],
+                "is_unique": true
+            }
+        ]
+    }
+}

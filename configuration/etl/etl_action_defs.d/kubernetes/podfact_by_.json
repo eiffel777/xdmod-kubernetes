@@ -1,0 +1,77 @@
+{
+    "table_definition": {
+        "$ref": "${table_definition_dir}/kubernetes/podfact_by_.json#/table_definition"
+    },
+    "aggregation_period_query": {
+        "overseer_restrictions": {
+            "last_modified_start_date": "last_modified >= ${VALUE}",
+            "last_modified_end_date": "last_modified <= ${VALUE}",
+            "include_only_resource_codes": "resource_id IN ${VALUE}",
+            "exclude_resource_codes": "resource_id NOT IN ${VALUE}"
+        },
+        "conversions": {
+            "start_day_id": "day_id",
+            "end_day_id": "day_id"
+        }
+    },
+    "destination_query": {
+        "overseer_restrictions": {
+            "include_only_resource_codes": "record_resource_id IN ${VALUE}",
+            "exclude_resource_codes": "record_resource_id NOT IN ${VALUE}"
+        }
+    },
+    "source_query": {
+        "overseer_restrictions": {
+            "include_only_resource_codes": "record.resource_id IN ${VALUE}",
+            "exclude_resource_codes": "record.resource_id NOT IN ${VALUE}"
+        },
+        "query_hint": "SQL_NO_CACHE",
+        "joins": [
+            {
+                "alias": "pf",
+                "name": "podfact",
+                "schema": "${SOURCE_SCHEMA}"
+            }
+        ],
+        "records": {
+            "${AGGREGATION_UNIT}_id": "${:PERIOD_ID}",
+            "year": "${:YEAR_VALUE}",
+            "${AGGREGATION_UNIT}": "${:PERIOD_VALUE}",
+            "record_resource_id": "resource_id",
+            "resource_organization_id": "resource_organization_id",
+            "person_id": "person_id",
+            "k8s_user_id": "k8s_user_id",
+            "account_id": "account_id",
+            "organization_id": "organization_id",
+            "pod_id": "pod_id",
+            "cpu_type_id": "cpu_type_id",
+            "gpu_type_id": "gpu_type_id",
+            "fpga_type_id": "fpga_type_id",
+            "record_count": "SUM(1)",
+            "container_sum": "SUM(num_containers)",
+            "cpu_sum": "SUM(cpu)",
+            "gpu_sum": "SUM(gpu)",
+            "fpga_sum": "SUM(fpga)",
+            "mem_sum": "SUM(mem)",
+            "storage_sum": "SUM(storage)",
+            "cpu_time": "SUM(cpu_time)",
+            "gpu_time": "SUM(gpu_time)",
+            "wall_time": "SUM(wall_time)"
+        },
+        "groupby": [
+            "record_resource_id",
+            "resource_organization_id",
+            "person_id",
+            "k8s_user_id",
+            "account_id",
+            "organization_id",
+            "pod_id",
+            "cpu_type_id",
+            "gpu_type_id",
+            "fpga_type_id"
+        ],
+        "where": [
+            "day_id BETWEEN ${:PERIOD_START_DAY_ID} AND ${:PERIOD_END_DAY_ID}"
+        ]
+    }
+}

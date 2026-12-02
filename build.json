@@ -1,0 +1,26 @@
+{
+    "name": "xdmod-kubernetes",
+    "version": "11.5.0",
+    "release": "1",
+    "files": {
+        "include_paths": [
+        ],
+        "include_patterns": [
+        ],
+        "exclude_paths": [
+        ],
+        "exclude_patterns": [
+            "#/\\.#",
+            "#/docs#",
+            "#/tests#"
+        ]
+    },
+    "file_maps": {
+        "doc": [
+            "LICENSE"
+        ],
+        "etc": {
+            "configuration/": ""
+        }
+    }
+}

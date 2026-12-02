@@ -1,0 +1,222 @@
+{
+    "module": "xdmod",
+    "defaults": {
+        "global": {
+            "truncate_destination": false,
+            "namespace": "ETL\\Ingestor",
+            "options_class": "IngestorOptions",
+            "endpoints": {
+                "source": {
+                    "type": "mysql",
+                    "name": "Database with Kubernetes pod usage data",
+                    "config": "database",
+                    "schema": "modw_kubernetes",
+                    "create_schema_if_not_exists": true
+                },
+                "destination": {
+                    "type": "mysql",
+                    "name": "Database with Kubernetes pod usage data",
+                    "config": "database",
+                    "schema": "modw_kubernetes",
+                    "create_schema_if_not_exists": true
+                }
+            }
+        }
+    },
+    "kubernetes-shred": [
+        {
+            "name": "staging",
+            "description": "Load Kubernetes pod usage records from daily JSON files into the staging table.",
+            "class": "StructuredFileIngestor",
+            "truncate_destination": true,
+            "definition_file": "kubernetes/staging.json",
+            "endpoints": {
+                "source": {
+                    "type": "directoryscanner",
+                    "name": "Kubernetes usage logs",
+                    "path": "${KUBERNETES_LOG_PATH}",
+                    "file_pattern": "/\\.json$/",
+                    "recursion_depth": 1,
+                    "handler": {
+                        "type": "jsonfile",
+                        "record_separator": "\n",
+                        "field_names": [
+                            "PodUID",
+                            "PodName",
+                            "NumberOfContainers",
+                            "User",
+                            "UserOrganization",
+                            "Account",
+                            "RecordStartTime",
+                            "RecordEndTime",
+                            "WallHours",
+                            "CPU",
+                            "CPUType",
+                            "GPU",
+                            "GPUType",
+                            "FPGA",
+                            "FPGAType",
+                            "Mem",
+                            "Storage"
+                        ],
+                        "filters": [{
+                            "#": "Source JSON is a single array per file; jq splits it into one record per line.",
+                            "type": "external",
+                            "name": "jq",
+                            "path": "jq",
+                            "arguments": "-c '.[]'"
+                        }]
+                    }
+                }
+            }
+        }
+    ],
+    "kubernetes-ingest": [
+        {
+            "name": "staging-to-dimensions",
+            "description": "Load staging data into the local Kubernetes dimension tables.",
+            "class": "DatabaseIngestor",
+            "definition_file": "kubernetes/dimensions.json",
+            "hide_sql_warning_codes": [1062]
+        },
+        {
+            "name": "staging-to-facts",
+            "description": "Load staging data into the podfact fact table.",
+            "class": "DatabaseIngestor",
+            "definition_file": "kubernetes/facts.json",
+            "hide_sql_warning_codes": [1062]
+        }
+    ],
+    "kubernetes-import-users": [
+        {
+            "name": "KubernetesStagingUserIngestor",
+            "description": "Distinct Kubernetes users into the shared union_user_pi staging table.",
+            "class": "DatabaseIngestor",
+            "definition_file": "kubernetes/union_user_pi.json",
+            "endpoints": {
+                "destination": {
+                    "type": "mysql",
+                    "name": "Kubernetes DB",
+                    "config": "datawarehouse",
+                    "schema": "mod_shredder"
+                }
+            }
+        },
+        {
+            "name": "KubernetesStagingUserResourceIngestor",
+            "description": "Distinct (user, resource) pairs into the union_user_pi_resource staging table.",
+            "class": "DatabaseIngestor",
+            "definition_file": "kubernetes/union_user_pi_resource.json",
+            "endpoints": {
+                "destination": {
+                    "type": "mysql",
+                    "name": "Kubernetes DB",
+                    "config": "datawarehouse",
+                    "schema": "mod_shredder"
+                }
+            }
+        },
+        {
+            "name": "KubernetesHpcdbPeopleIngestor",
+            "description": "Promote Kubernetes users into mod_hpcdb.hpcdb_people.",
+            "class": "DatabaseIngestor",
+            "definition_file": "common/hpcdb/people.json",
+            "endpoints": {
+                "source": {
+                    "type": "mysql",
+                    "name": "Kubernetes DB",
+                    "config": "datawarehouse",
+                    "schema": "mod_shredder"
+                },
+                "destination": {
+                    "type": "mysql",
+                    "name": "Kubernetes DB",
+                    "config": "datawarehouse",
+                    "schema": "mod_hpcdb"
+                }
+            }
+        },
+        {
+            "name": "KubernetesHpcdbSystemAccountIngestor",
+            "description": "Promote Kubernetes (user, resource) pairs into mod_hpcdb.hpcdb_system_accounts.",
+            "class": "DatabaseIngestor",
+            "definition_file": "common/hpcdb/system-accounts.json",
+            "endpoints": {
+                "source": {
+                    "type": "mysql",
+                    "name": "Kubernetes DB",
+                    "config": "datawarehouse",
+                    "schema": "mod_shredder"
+                },
+                "destination": {
+                    "type": "mysql",
+                    "name": "Kubernetes DB",
+                    "config": "datawarehouse",
+                    "schema": "mod_hpcdb"
+                }
+            }
+        },
+        {
+            "name": "KubernetesSystemAccountIngestor",
+            "description": "Promote hpcdb_system_accounts into modw.systemaccount.",
+            "class": "DatabaseIngestor",
+            "definition_file": "jobs/xdw/system-account.json",
+            "endpoints": {
+                "source": {
+                    "type": "mysql",
+                    "name": "Kubernetes DB",
+                    "config": "datawarehouse",
+                    "schema": "mod_hpcdb"
+                },
+                "destination": {
+                    "type": "mysql",
+                    "name": "Kubernetes DB",
+                    "config": "datawarehouse",
+                    "schema": "modw"
+                }
+            }
+        },
+        {
+            "name": "KubernetesPersonIngestor",
+            "description": "Promote hpcdb_people into modw.person.",
+            "class": "DatabaseIngestor",
+            "definition_file": "jobs/xdw/person.json",
+            "endpoints": {
+                "source": {
+                    "type": "mysql",
+                    "name": "Kubernetes DB",
+                    "config": "datawarehouse",
+                    "schema": "mod_hpcdb"
+                },
+                "destination": {
+                    "type": "mysql",
+                    "name": "Kubernetes DB",
+                    "config": "datawarehouse",
+                    "schema": "modw"
+                }
+            },
+            "#": "disable to allow order_id to be set",
+            "optimize_query": false
+        }
+    ],
+    "kubernetes-aggregate": [
+        {
+            "name": "aggregate",
+            "namespace": "ETL\\Aggregator",
+            "options_class": "AggregatorOptions",
+            "class": "SimpleAggregator",
+            "description": "Aggregate Kubernetes pod usage records.",
+            "definition_file": "kubernetes/podfact_by_.json",
+            "table_prefix": "podfact_by_",
+            "aggregation_units": ["day", "month", "quarter", "year"],
+            "endpoints": {
+                "destination": {
+                    "type": "mysql",
+                    "name": "Aggregate database",
+                    "config": "datawarehouse",
+                    "schema": "modw_aggregates"
+                }
+            }
+        }
+    ]
+}

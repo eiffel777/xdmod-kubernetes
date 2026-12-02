@@ -1,0 +1,57 @@
+{
+    "module": "kubernetes",
+    "+roles": {
+        "+default": {
+            "+query_descripters": [
+                {
+                    "realm": "Kubernetes",
+                    "group_by": "none"
+                },
+                {
+                    "realm": "Kubernetes",
+                    "group_by": "resource"
+                },
+                {
+                    "realm": "Kubernetes",
+                    "group_by": "provider"
+                },
+                {
+                    "realm": "Kubernetes",
+                    "group_by": "resourceorganization"
+                },
+                {
+                    "realm": "Kubernetes",
+                    "group_by": "pod"
+                },
+                {
+                    "realm": "Kubernetes",
+                    "group_by": "k8suser"
+                },
+                {
+                    "realm": "Kubernetes",
+                    "group_by": "account"
+                },
+                {
+                    "realm": "Kubernetes",
+                    "group_by": "cputype"
+                },
+                {
+                    "realm": "Kubernetes",
+                    "group_by": "gputype"
+                },
+                {
+                    "realm": "Kubernetes",
+                    "group_by": "fpgatype"
+                },
+                {
+                    "realm": "Kubernetes",
+                    "group_by": "person"
+                },
+                {
+                    "realm": "Kubernetes",
+                    "group_by": "organization"
+                }
+            ]
+        }
+    }
+}

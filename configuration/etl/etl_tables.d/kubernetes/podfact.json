@@ -1,0 +1,180 @@
+{
+    "table_definition": {
+        "name": "podfact",
+        "engine": "InnoDB",
+        "charset": "utf8mb4",
+        "collation": "utf8mb4_general_ci",
+        "columns": [
+            {
+                "name": "id",
+                "type": "bigint(20) unsigned",
+                "nullable": false,
+                "extra": "auto_increment"
+            },
+            {
+                "name": "record_start_ts",
+                "type": "datetime",
+                "nullable": false
+            },
+            {
+                "name": "record_end_ts",
+                "type": "datetime",
+                "nullable": false
+            },
+            {
+                "name": "day_id",
+                "type": "int(11)",
+                "nullable": false,
+                "comment": "YEAR(record_start_ts) * 100000 + DAYOFYEAR(record_start_ts)"
+            },
+            {
+                "name": "resource_id",
+                "type": "int(11)",
+                "nullable": false
+            },
+            {
+                "name": "resource_organization_id",
+                "type": "int(11)",
+                "nullable": false
+            },
+            {
+                "name": "pod_id",
+                "type": "int(11)",
+                "nullable": false
+            },
+            {
+                "name": "k8s_user_id",
+                "type": "int(11)",
+                "nullable": false
+            },
+            {
+                "name": "account_id",
+                "type": "int(11)",
+                "nullable": false
+            },
+            {
+                "name": "organization_id",
+                "type": "int(11)",
+                "nullable": false,
+                "default": -1
+            },
+            {
+                "name": "person_id",
+                "type": "int(11)",
+                "nullable": false,
+                "default": -1
+            },
+            {
+                "name": "cpu_type_id",
+                "type": "int(11)",
+                "nullable": false
+            },
+            {
+                "name": "gpu_type_id",
+                "type": "int(11)",
+                "nullable": false
+            },
+            {
+                "name": "fpga_type_id",
+                "type": "int(11)",
+                "nullable": false
+            },
+            {
+                "name": "num_containers",
+                "type": "int(11)",
+                "nullable": false,
+                "default": 0
+            },
+            {
+                "name": "cpu",
+                "type": "double",
+                "nullable": false,
+                "default": 0
+            },
+            {
+                "name": "gpu",
+                "type": "double",
+                "nullable": false,
+                "default": 0
+            },
+            {
+                "name": "fpga",
+                "type": "double",
+                "nullable": false,
+                "default": 0
+            },
+            {
+                "name": "mem",
+                "type": "double",
+                "nullable": false,
+                "default": 0
+            },
+            {
+                "name": "storage",
+                "type": "bigint(20)",
+                "nullable": false,
+                "default": 0
+            },
+            {
+                "name": "cpu_time",
+                "type": "double",
+                "nullable": false,
+                "default": 0,
+                "comment": "Core-seconds = cpu * (record_end_ts - record_start_ts)"
+            },
+            {
+                "name": "gpu_time",
+                "type": "double",
+                "nullable": false,
+                "default": 0,
+                "comment": "GPU-seconds = gpu * (record_end_ts - record_start_ts)"
+            },
+            {
+                "name": "wall_time",
+                "type": "double",
+                "nullable": false,
+                "default": 0,
+                "comment": "Seconds the pod was running within the record period (WallHours * 3600)"
+            },
+            {
+                "name": "last_modified",
+                "type": "timestamp",
+                "default": "CURRENT_TIMESTAMP",
+                "nullable": false,
+                "extra": "ON UPDATE CURRENT_TIMESTAMP"
+            }
+        ],
+        "indexes": [
+            {
+                "name": "PRIMARY",
+                "columns": ["id"],
+                "is_unique": true
+            },
+            {
+                "name": "uniq",
+                "columns": ["record_start_ts", "resource_id", "pod_id"],
+                "is_unique": true
+            },
+            {
+                "name": "aggregation",
+                "columns": ["day_id"]
+            },
+            {
+                "name": "agg_and_person_lookup",
+                "columns": ["last_modified", "person_id", "resource_id"]
+            },
+            {
+                "name": "index_person_id",
+                "columns": ["person_id"]
+            },
+            {
+                "name": "index_organization_id",
+                "columns": ["organization_id"]
+            },
+            {
+                "name": "index_resource_id",
+                "columns": ["resource_id"]
+            }
+        ]
+    }
+}

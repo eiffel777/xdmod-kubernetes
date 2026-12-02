@@ -1,0 +1,37 @@
+{
+    "table_definition": {
+        "name": "pod",
+        "engine": "InnoDB",
+        "charset": "utf8mb4",
+        "collation": "utf8mb4_general_ci",
+        "columns": [
+            {
+                "name": "id",
+                "type": "int(11)",
+                "nullable": false,
+                "extra": "auto_increment"
+            },
+            {
+                "name": "pod_uid",
+                "type": "char(36)",
+                "nullable": false
+            },
+            {
+                "name": "pod_name",
+                "type": "varchar(255)",
+                "nullable": false
+            }
+        ],
+        "indexes": [
+            {
+                "name": "PRIMARY",
+                "columns": ["id"]
+            },
+            {
+                "name": "UNIQ",
+                "columns": ["pod_uid"],
+                "is_unique": true
+            }
+        ]
+    }
+}

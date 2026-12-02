@@ -1,0 +1,23 @@
+{
+    "#": "Populate the shared mod_shredder.staging_union_user_pi table with the",
+    "#": "distinct Kubernetes user URLs that appear in our staging records. This",
+    "#": "feeds the common hpcdb people/system-accounts ingestors.",
+    "table_definition": {
+        "$ref": "${table_definition_dir}/common/staging/union-user-pi.json#/table_definition"
+    },
+    "source_query": {
+        "records": {
+            "union_user_pi_name": "DISTINCT s.user_url"
+        },
+        "joins": [
+            {
+                "name": "staging",
+                "schema": "${SOURCE_SCHEMA}",
+                "alias": "s"
+            }
+        ],
+        "where": [
+            "s.user_url IS NOT NULL"
+        ]
+    }
+}

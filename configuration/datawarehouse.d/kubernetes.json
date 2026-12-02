@@ -1,0 +1,339 @@
+{
+    "Kubernetes": {
+        "aggregate_schema": "modw_aggregates",
+        "aggregate_table_alias": "agg",
+        "aggregate_table_prefix": "podfact_by_",
+        "datasource": "Kubernetes pod usage records",
+        "group_bys": {
+            "day": {
+                "$ref": "datawarehouse.d/ref/group-by-time-period.json#/day"
+            },
+            "month": {
+                "$ref": "datawarehouse.d/ref/group-by-time-period.json#/month"
+            },
+            "quarter": {
+                "$ref": "datawarehouse.d/ref/group-by-time-period.json#/quarter"
+            },
+            "year": {
+                "$ref": "datawarehouse.d/ref/group-by-time-period.json#/year"
+            },
+            "none": {
+                "$ref": "datawarehouse.d/ref/group-by-none.json"
+            },
+            "person": {
+                "$ref": "datawarehouse.d/ref/group-by-common.json#/person"
+            },
+            "resource": {
+                "$ref": "datawarehouse.d/ref/group-by-common.json#/resource"
+            },
+            "provider": {
+                "$ref": "datawarehouse.d/ref/group-by-common.json#/provider"
+            },
+            "organization": {
+                "attribute_table_schema": "modw",
+                "attribute_to_aggregate_table_key_map": [
+                    {
+                        "id": "organization_id"
+                    }
+                ],
+                "attribute_values_query": {
+                    "joins": [
+                        {
+                            "name": "organization"
+                        }
+                    ],
+                    "orderby": [
+                        "name"
+                    ],
+                    "records": {
+                        "id": "id",
+                        "name": "name",
+                        "order_id": "name",
+                        "short_name": "abbrev"
+                    }
+                },
+                "category": "Administrative",
+                "description_html": "The organization that the user belongs to.",
+                "name": "User Organization"
+            },
+            "resourceorganization": {
+                "attribute_table_schema": "modw",
+                "attribute_to_aggregate_table_key_map": [
+                    {
+                        "id": "resource_organization_id"
+                    }
+                ],
+                "attribute_values_query": {
+                    "joins": [
+                        {
+                            "name": "organization"
+                        }
+                    ],
+                    "orderby": [
+                        "name"
+                    ],
+                    "records": {
+                        "id": "id",
+                        "name": "name",
+                        "order_id": "name",
+                        "short_name": "abbrev"
+                    }
+                },
+                "category": "Administrative",
+                "description_html": "The organization that owns the resource the pod ran on.",
+                "name": "Resource Organization"
+            },
+            "pod": {
+                "attribute_table_schema": "modw_kubernetes",
+                "attribute_to_aggregate_table_key_map": [
+                    {
+                        "id": "pod_id"
+                    }
+                ],
+                "attribute_values_query": {
+                    "joins": [
+                        {
+                            "name": "pod"
+                        }
+                    ],
+                    "orderby": [
+                        "pod_name"
+                    ],
+                    "records": {
+                        "id": "id",
+                        "name": "pod_name",
+                        "order_id": "pod_name",
+                        "short_name": "pod_name"
+                    }
+                },
+                "category": "Administrative",
+                "description_html": "The Kubernetes pod.",
+                "name": "Pod"
+            },
+            "user": {
+                "attribute_table_schema": "modw_kubernetes",
+                "attribute_to_aggregate_table_key_map": [
+                    {
+                        "id": "k8s_user_id"
+                    }
+                ],
+                "attribute_values_query": {
+                    "joins": [
+                        {
+                            "name": "k8s_user"
+                        }
+                    ],
+                    "orderby": [
+                        "username"
+                    ],
+                    "records": {
+                        "id": "id",
+                        "name": "username",
+                        "order_id": "username",
+                        "short_name": "username"
+                    }
+                },
+                "category": "Administrative",
+                "description_html": "The Kubernetes user (CILogon identity URL) that owns the pod.",
+                "name": "User"
+            },
+            "account": {
+                "attribute_table_schema": "modw_kubernetes",
+                "attribute_to_aggregate_table_key_map": [
+                    {
+                        "id": "account_id"
+                    }
+                ],
+                "attribute_values_query": {
+                    "joins": [
+                        {
+                            "name": "account"
+                        }
+                    ],
+                    "orderby": [
+                        "name"
+                    ],
+                    "records": {
+                        "id": "id",
+                        "name": "name",
+                        "order_id": "name",
+                        "short_name": "name"
+                    }
+                },
+                "category": "Administrative",
+                "description_html": "The Kubernetes account the pod was charged to.",
+                "name": "Account"
+            },
+            "cputype": {
+                "attribute_table_schema": "modw_kubernetes",
+                "attribute_to_aggregate_table_key_map": [
+                    {
+                        "id": "cpu_type_id"
+                    }
+                ],
+                "attribute_values_query": {
+                    "joins": [
+                        {
+                            "name": "cpu_type"
+                        }
+                    ],
+                    "orderby": [
+                        "name"
+                    ],
+                    "records": {
+                        "id": "id",
+                        "name": "name",
+                        "order_id": "name",
+                        "short_name": "name"
+                    }
+                },
+                "category": "Usage",
+                "description_html": "The CPU type used by the pod.",
+                "name": "CPU Type"
+            },
+            "gputype": {
+                "attribute_table_schema": "modw_kubernetes",
+                "attribute_to_aggregate_table_key_map": [
+                    {
+                        "id": "gpu_type_id"
+                    }
+                ],
+                "attribute_values_query": {
+                    "joins": [
+                        {
+                            "name": "gpu_type"
+                        }
+                    ],
+                    "orderby": [
+                        "name"
+                    ],
+                    "records": {
+                        "id": "id",
+                        "name": "name",
+                        "order_id": "name",
+                        "short_name": "name"
+                    }
+                },
+                "category": "Usage",
+                "description_html": "The GPU type used by the pod.",
+                "name": "GPU Type"
+            },
+            "fpgatype": {
+                "attribute_table_schema": "modw_kubernetes",
+                "attribute_to_aggregate_table_key_map": [
+                    {
+                        "id": "fpga_type_id"
+                    }
+                ],
+                "attribute_values_query": {
+                    "joins": [
+                        {
+                            "name": "fpga_type"
+                        }
+                    ],
+                    "orderby": [
+                        "name"
+                    ],
+                    "records": {
+                        "id": "id",
+                        "name": "name",
+                        "order_id": "name",
+                        "short_name": "name"
+                    }
+                },
+                "category": "Usage",
+                "description_html": "The FPGA type used by the pod.",
+                "name": "FPGA Type"
+            }
+        },
+        "module": "kubernetes",
+        "name": "Kubernetes",
+        "order": 300,
+        "statistics": {
+            "pod_count": {
+                "formula": "COUNT(DISTINCT pod_id)",
+                "description_html": "The total number of distinct Kubernetes pods.",
+                "name": "Number of Pods",
+                "precision": 0,
+                "unit": "Number of Pods"
+            },
+            "user_count": {
+                "formula": "COUNT(DISTINCT k8s_user_id)",
+                "description_html": "The total number of distinct Kubernetes users.",
+                "name": "Number of Users",
+                "precision": 0,
+                "unit": "Number of Users"
+            },
+            "account_count": {
+                "formula": "COUNT(DISTINCT account_id)",
+                "description_html": "The total number of distinct Kubernetes accounts.",
+                "name": "Number of Accounts",
+                "precision": 0,
+                "unit": "Number of Accounts"
+            },
+            "avg_containers": {
+                "formula": "SUM(container_sum) / COUNT(DISTINCT pod_id)",
+                "description_html": "Average number of containers per pod.",
+                "name": "Containers per Pod: Average",
+                "precision": 2,
+                "unit": "Number of Containers"
+            },
+            "avg_cpu": {
+                "formula": "SUM(cpu_sum) / COUNT(DISTINCT pod_id)",
+                "description_html": "Average daily CPU consumption per time period.",
+                "name": "CPU Cores: Average per Day",
+                "precision": 2,
+                "unit": "CPU Cores"
+            },
+            "cpu_hours": {
+                "formula": "COALESCE(SUM(cpu_time), 0) / 3600.0",
+                "description_html": "The total CPU hours (number of CPU cores x wall time hours) used by Kubernetes pods.<br/>For each pod-day, CPU hours are aggregated as allocated cores x (record_end - record_start).",
+                "name": "CPU Hours: Total",
+                "precision": 1,
+                "unit": "CPU Hour"
+            },
+            "wall_hours": {
+                "formula": "COALESCE(SUM(wall_time), 0) / 3600.0",
+                "description_html": "The total time, in hours, that Kubernetes pods were running.<br/><i>Wall Time:</i> For each pod-day, the wall hours reported by the cluster for the time the pod was running within that day.",
+                "name": "Wall Hours: Total",
+                "precision": 1,
+                "unit": "Hour"
+            },
+            "avg_gpu": {
+                "formula": "SUM(gpu_sum) / COUNT(DISTINCT pod_id)",
+                "description_html": "Average daily GPU consumption per pod-day record.",
+                "name": "GPUs: Average per Pod-Day",
+                "precision": 2,
+                "unit": "GPUs"
+            },
+            "gpu_hours": {
+                "formula": "COALESCE(SUM(gpu_time), 0) / 3600.0",
+                "description_html": "The total GPU hours (number of GPUs x wall time hours) used by Kubernetes pods.<br/>For each pod-day, GPU hours are aggregated as allocated GPUs x (record_end - record_start).",
+                "name": "GPU Hours: Total",
+                "precision": 1,
+                "unit": "GPU Hour"
+            },
+            "avg_fpga": {
+                "formula": "SUM(fpga_sum) / COUNT(DISTINCT pod_id)",
+                "description_html": "Average daily FPGA consumption per pod-day record.",
+                "name": "FPGAs: Average per Pod-Day",
+                "precision": 2,
+                "unit": "FPGAs"
+            },
+            "avg_mem": {
+                "formula": "SUM(mem_sum) / COUNT(DISTINCT pod_id)",
+                "description_html": "Average daily memory consumption per pod-day record.",
+                "name": "Memory: Average per Pod-Day",
+                "precision": 2,
+                "unit": "GB"
+            },
+            "avg_storage": {
+                "formula": "SUM(storage_sum) / COUNT(DISTINCT pod_id)",
+                "description_html": "Average daily storage consumption per pod-day record.",
+                "name": "Storage: Average per Pod-Day",
+                "precision": 2,
+                "unit": "GB"
+            }
+        }
+    }
+}

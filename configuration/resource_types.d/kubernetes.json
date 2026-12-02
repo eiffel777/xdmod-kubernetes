@@ -1,0 +1,10 @@
+{
+    "+resource_types": {
+        "+Kubernetes": {
+            "+description": "Kubernetes clusters",
+            "+realms": [
+                "Kubernetes"
+            ]
+        }
+    }
+}

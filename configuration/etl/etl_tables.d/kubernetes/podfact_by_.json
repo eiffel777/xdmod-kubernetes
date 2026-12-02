@@ -1,0 +1,198 @@
+{
+    "table_definition": {
+        "name": "podfact_by_",
+        "comment": "Kubernetes pod usage facts aggregated by ${AGGREGATION_UNIT}.",
+        "engine": "MyISAM",
+        "columns": [
+            {
+                "name": "${AGGREGATION_UNIT}_id",
+                "type": "int(10) unsigned",
+                "nullable": false,
+                "comment": "DIMENSION: The id related to modw.${AGGREGATION_UNIT}s."
+            },
+            {
+                "name": "year",
+                "type": "smallint(5) unsigned",
+                "nullable": false,
+                "comment": "DIMENSION: The year of the ${AGGREGATION_UNIT}."
+            },
+            {
+                "name": "${AGGREGATION_UNIT}",
+                "type": "smallint(5) unsigned",
+                "nullable": false,
+                "comment": "DIMENSION: The ${AGGREGATION_UNIT} of the year."
+            },
+            {
+                "name": "record_resource_id",
+                "type": "int(11)",
+                "nullable": false,
+                "comment": "DIMENSION: The Kubernetes cluster resource."
+            },
+            {
+                "name": "resource_organization_id",
+                "type": "int(11)",
+                "nullable": false,
+                "comment": "DIMENSION: The organization of the Kubernetes cluster."
+            },
+            {
+                "name": "person_id",
+                "type": "int(11)",
+                "nullable": false,
+                "comment": "DIMENSION: The person who owns the pod."
+            },
+            {
+                "name": "k8s_user_id",
+                "type": "int(11)",
+                "nullable": false,
+                "comment": "DIMENSION: The Kubernetes user (CILogon URL) that owns the pod."
+            },
+            {
+                "name": "account_id",
+                "type": "int(11)",
+                "nullable": false,
+                "comment": "DIMENSION: The Kubernetes account the pod was charged to."
+            },
+            {
+                "name": "organization_id",
+                "type": "int(11)",
+                "nullable": false,
+                "comment": "DIMENSION: The organization of the user that owns the pod."
+            },
+            {
+                "name": "pod_id",
+                "type": "int(11)",
+                "nullable": false,
+                "comment": "DIMENSION: The Kubernetes pod."
+            },
+            {
+                "name": "cpu_type_id",
+                "type": "int(11)",
+                "nullable": false,
+                "comment": "DIMENSION: The CPU type used by the pod."
+            },
+            {
+                "name": "gpu_type_id",
+                "type": "int(11)",
+                "nullable": false,
+                "comment": "DIMENSION: The GPU type used by the pod."
+            },
+            {
+                "name": "fpga_type_id",
+                "type": "int(11)",
+                "nullable": false,
+                "comment": "DIMENSION: The FPGA type used by the pod."
+            },
+            {
+                "name": "record_count",
+                "type": "int(11)",
+                "nullable": false,
+                "comment": "FACT: The number of daily pod records aggregated into this row."
+            },
+            {
+                "name": "container_sum",
+                "type": "bigint(20)",
+                "nullable": false,
+                "comment": "FACT: SUM(num_containers) across daily records."
+            },
+            {
+                "name": "cpu_sum",
+                "type": "double",
+                "nullable": false,
+                "comment": "FACT: SUM(cpu) across daily records."
+            },
+            {
+                "name": "gpu_sum",
+                "type": "double",
+                "nullable": false,
+                "comment": "FACT: SUM(gpu) across daily records."
+            },
+            {
+                "name": "fpga_sum",
+                "type": "double",
+                "nullable": false,
+                "comment": "FACT: SUM(fpga) across daily records."
+            },
+            {
+                "name": "mem_sum",
+                "type": "double",
+                "nullable": false,
+                "comment": "FACT: SUM(mem) across daily records."
+            },
+            {
+                "name": "storage_sum",
+                "type": "bigint(20)",
+                "nullable": false,
+                "comment": "FACT: SUM(storage) across daily records."
+            },
+            {
+                "name": "cpu_time",
+                "type": "double",
+                "nullable": false,
+                "comment": "FACT: SUM(cpu_time) core-seconds across daily records."
+            },
+            {
+                "name": "gpu_time",
+                "type": "double",
+                "nullable": false,
+                "comment": "FACT: SUM(gpu_time) gpu-seconds across daily records."
+            },
+            {
+                "name": "wall_time",
+                "type": "double",
+                "nullable": false,
+                "comment": "FACT: SUM(wall_time) seconds across daily records."
+            }
+        ],
+        "indexes": [
+            {
+                "name": "index_resource_id",
+                "columns": ["record_resource_id"]
+            },
+            {
+                "name": "index_resource_organization_id",
+                "columns": ["resource_organization_id"]
+            },
+            {
+                "name": "index_person_id",
+                "columns": ["person_id"]
+            },
+            {
+                "name": "index_user_id",
+                "columns": ["k8s_user_id"]
+            },
+            {
+                "name": "index_organization_id",
+                "columns": ["organization_id"]
+            },
+            {
+                "name": "index_account_id",
+                "columns": ["account_id"]
+            },
+            {
+                "name": "index_pod_id",
+                "columns": ["pod_id"]
+            },
+            {
+                "name": "index_cpu_type_id",
+                "columns": ["cpu_type_id"]
+            },
+            {
+                "name": "index_gpu_type_id",
+                "columns": ["gpu_type_id"]
+            },
+            {
+                "name": "index_fpga_type_id",
+                "columns": ["fpga_type_id"]
+            },
+            {
+                "name": "index_period_value",
+                "columns": ["${AGGREGATION_UNIT}"]
+            },
+            {
+                "name": "index_period",
+                "columns": ["${AGGREGATION_UNIT}_id"]
+            }
+        ],
+        "table_prefix": "podfact_by_"
+    }
+}

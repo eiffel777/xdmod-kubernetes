@@ -1,0 +1,110 @@
+{
+    "table_definition": {
+        "name": "staging",
+        "engine": "InnoDB",
+        "charset": "utf8mb4",
+        "collation": "utf8mb4_general_ci",
+        "columns": [
+            {
+                "name": "resource_id",
+                "type": "int(11)",
+                "nullable": false
+            },
+            {
+                "name": "pod_uid",
+                "type": "char(36)",
+                "nullable": false
+            },
+            {
+                "name": "pod_name",
+                "type": "varchar(255)",
+                "nullable": false
+            },
+            {
+                "name": "num_containers",
+                "type": "int(11)",
+                "nullable": false
+            },
+            {
+                "name": "user_url",
+                "type": "varchar(512)",
+                "nullable": false
+            },
+            {
+                "name": "user_org",
+                "type": "varchar(255)",
+                "nullable": true
+            },
+            {
+                "name": "account",
+                "type": "varchar(128)",
+                "nullable": true
+            },
+            {
+                "name": "record_start_ts",
+                "type": "datetime",
+                "nullable": false
+            },
+            {
+                "name": "record_end_ts",
+                "type": "datetime",
+                "nullable": false
+            },
+            {
+                "name": "wall_hours",
+                "type": "double",
+                "nullable": false,
+                "default": 0
+            },
+            {
+                "name": "cpu",
+                "type": "double",
+                "nullable": false,
+                "default": 0
+            },
+            {
+                "name": "cpu_type",
+                "type": "varchar(64)",
+                "nullable": false,
+                "default": ""
+            },
+            {
+                "name": "gpu",
+                "type": "double",
+                "nullable": false,
+                "default": 0
+            },
+            {
+                "name": "gpu_type",
+                "type": "varchar(64)",
+                "nullable": false,
+                "default": ""
+            },
+            {
+                "name": "fpga",
+                "type": "double",
+                "nullable": false,
+                "default": 0
+            },
+            {
+                "name": "fpga_type",
+                "type": "varchar(64)",
+                "nullable": false,
+                "default": ""
+            },
+            {
+                "name": "mem",
+                "type": "double",
+                "nullable": false,
+                "default": 0
+            },
+            {
+                "name": "storage",
+                "type": "bigint(20)",
+                "nullable": false,
+                "default": 0
+            }
+        ],
+        "indexes": []
+    }
+}
